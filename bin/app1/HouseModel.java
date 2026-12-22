@@ -109,6 +109,15 @@ public class HouseModel extends GridWorldModel {
         return true;
     }
 
+    // Rimuove ogni tipo di fuoco presente nella cella
+    public synchronized void extinguish(Location loc) {
+        for (int fire : new int[] {FIRE1, FIRE2, FIRE_PERIODIC1, FIRE_PERIODIC2, FIRE_PERIODIC3}) {
+            if (hasObject(fire, loc)) {
+                remove(fire, loc);
+            }
+        }
+    }
+
     public void cleanup() {
         if (fireGenerationTimer != null) {
             fireGenerationTimer.cancel();
@@ -116,5 +125,3 @@ public class HouseModel extends GridWorldModel {
         }
     }
 }
-
-

@@ -159,6 +159,12 @@ public class HouseEnv extends Environment {
             }
         }
         
+        // Alice spegne il fuoco nella cella in cui si trova
+        if (action.getFunctor().equals("extinguish") && ag.equals("alice") && aliceHasExtinguisher) {
+            model.extinguish(model.getAgPos(1));
+            result = true;
+        }
+        
         if (result) {
             updatePercepts();
         }
@@ -166,15 +172,3 @@ public class HouseEnv extends Environment {
         return result;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
