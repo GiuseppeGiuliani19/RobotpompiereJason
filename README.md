@@ -9,14 +9,15 @@ Gli agenti sono scritti in AgentSpeak con [Jason](https://jason-lang.github.io/)
 
 ## Avvio
 
-Servono un JDK (provato con Java 21) e [Gradle](https://gradle.org/install/) (provato con la versione 8.14):
+Serve solo un JDK (provato con Java 21): Gradle si scarica da solo la prima volta.
 
 ```bash
 cd bin/app1
-gradle run
+.\gradlew.bat run        # Windows
+sh ./gradlew run         # Linux e macOS
 ```
 
-Si aprono la griglia della casa e la console degli agenti. La prima volta serve Internet, per scaricare Jason.
+Si aprono la griglia della casa e la console degli agenti. La prima volta serve Internet, per scaricare Gradle e Jason.
 
 | File in `bin/app1` | Contenuto |
 |---|---|
