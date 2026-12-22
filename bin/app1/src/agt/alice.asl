@@ -32,6 +32,7 @@
 
 @reach_first[atomic]
 +!handle_first_fire : has(alice,extinguisher) & at(alice,fire1) <-
+    extinguish;
     .print("Raggiunto e spento il primo fuoco ");
     +first_fire_extinguished;  // Aggiungiamo questa belief
     !handle_periodic_fires.     // Nuovo nome del piano
@@ -45,17 +46,34 @@
     .print("Inizio a spegnere i fuochi periodici");
     !visit_periodic_fire(Fires).
 
-@visit_periodic[atomic]   
+@visit_periodic[atomic]
 +!visit_periodic_fire([pos(X,Y)|T]) : has(alice,extinguisher) <-
     .print("Mi sposto verso il fuoco in (", X, ",", Y, ")");
-    move_towards(pos(X,Y));
+    !go_to(X,Y);
+    extinguish;
     .print("Fuoco spento in (", X, ",", Y, ")");
-    if (not .empty(T)) {
-        !visit_periodic_fire(T);
-    } else {
-        .print("Fuochi spenti");
-        +mission_completed; // si aggiorna la percezione di Alice e capisce di aver completato la missione
-    }.
+    !visit_periodic_fire(T).
+
++!visit_periodic_fire([]) <-
+    !handle_pending_fires.
+
+// Fuochi segnalati da Bob quando Alice non aveva ancora l'estintore
++!handle_pending_fires : pending_fire(X,Y) <-
+    .print("Vado al fuoco segnalato in precedenza in (", X, ",", Y, ")");
+    !go_to(X,Y);
+    extinguish;
+    -pending_fire(X,Y);
+    !handle_pending_fires.
+
++!handle_pending_fires <-
+    .print("Fuochi spenti");
+    +mission_completed. // Alice ha completato la missione
+
+// move_towards fa un solo passo: ripeto finche' non sono arrivata
++!go_to(X,Y) : pos(alice,X,Y).
++!go_to(X,Y) <-
+    move_towards(pos(X,Y));
+    !go_to(X,Y).
 
 // Gestione percezione di nuovi fuochi
 +periodic_fire(X,Y) : has(alice,extinguisher) & not mission_completed <-
@@ -69,38 +87,15 @@
     .send(bob, tell, fire_confirmation(X,Y));
     !handle_discovered_fire(X,Y).
 
++fire_found(X,Y)[source(bob)] : not has(alice,extinguisher) <-
+    .print("Bob segnala un fuoco in (", X, ", ", Y, "): ci vado appena ho l'estintore");
+    +pending_fire(X,Y);
+    .send(bob, tell, fire_confirmation(X,Y)).
+
 @handle_discovered[atomic]
 +!handle_discovered_fire(X,Y) : has(alice,extinguisher) <-
     .print("Mi dirigo verso il fuoco segnalato da Bob in (", X, ", ", Y, ")");
-    move_towards(pos(X,Y));
+    !go_to(X,Y);
+    extinguish;
     .print("Fuoco segnalato da Bob spento in (", X, ", ", Y, ")");
     !handle_periodic_fires.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
