@@ -1,0 +1,29 @@
+# Robot pompiere con agenti Jason
+
+Simulazione ad agenti BDI con due robot in una casa in fiamme:
+
+- **Alice** prende l'estintore e spegne i fuochi, anche quelli che nascono durante la missione o che le segnala Bob;
+- **Bob** cerca la persona, prende il kit di pronto soccorso e glielo porta.
+
+Gli agenti sono scritti in AgentSpeak con [Jason](https://jason-lang.github.io/), l'ambiente e la finestra in Java.
+
+## Avvio
+
+Servono un JDK (provato con Java 21) e [Gradle](https://gradle.org/install/) (provato con la versione 8.14):
+
+```bash
+cd bin/app1
+gradle run
+```
+
+Si aprono la griglia della casa e la console degli agenti. La prima volta serve Internet, per scaricare Jason.
+
+| File in `bin/app1` | Contenuto |
+|---|---|
+| `src/agt/bob.asl`, `src/agt/alice.asl` | Comportamento dei due agenti |
+| `HouseModel.java` | Griglia, fuochi, movimenti e percorsi |
+| `HouseEnv.java` | Azioni e percezioni degli agenti |
+| `HouseView.java` | Disegno della casa |
+| `app1.mas2j` | Configurazione del sistema |
+
+Lo stesso scenario in 3D, con apprendimento per rinforzo, è in [Progetto-Robot-Pompiere](https://github.com/GiuseppeGiuliani19/Progetto-Robot-Pompiere).
