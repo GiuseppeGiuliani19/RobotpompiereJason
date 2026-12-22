@@ -99,3 +99,13 @@
     extinguish;
     .print("Fuoco segnalato da Bob spento in (", X, ", ", Y, ")");
     !handle_periodic_fires.
+
+// Bob ha portato il kit: Alice sa che la persona e' salva
++destination_reached(person)[source(bob)] : true <-
+    .print("Bob mi ha detto che la persona è salva");
+    +person_saved.
+
+// Bob chiede dove si trova Alice: lei risponde appena ha finito con i fuochi
++where_are_you[source(bob)] : pos(alice,X,Y) <-
+    .print("Rispondo a Bob: sono in (", X, ", ", Y, ")");
+    .send(bob, tell, my_position(X,Y)).

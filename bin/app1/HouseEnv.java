@@ -5,6 +5,8 @@ import jason.asSyntax.Structure;
 import jason.environment.Environment;
 import jason.environment.grid.Location;
 
+import java.util.Collection;
+
 public class HouseEnv extends Environment {
     // Literals esistenti, ovvero le percezioni e gli stati presenti nell'ambiente creato
     public static final Literal reachedPerson = Literal.parseLiteral("at(bob,person)");
@@ -37,7 +39,7 @@ public class HouseEnv extends Environment {
         updatePercepts();
     }
     //servono per le percezioni dei robot, nel momento in cui prendono un materiale si aggiorna la loro percezione dell'ambiente
-    void updatePercepts() {
+    synchronized void updatePercepts() {
         //per evitare conflitti nel momento in cui cambio percezione o cambia uno stato nell'ambiente, vengono pulite le percezioni così
         //da evitare conflitti
         clearPercepts("bob");
@@ -126,6 +128,12 @@ public class HouseEnv extends Environment {
         }
     }
     
+    // Un agente aspetta che l'aggiornamento sia finito: altrimenti puo' leggere le percezioni appena svuotate
+    @Override
+    public synchronized Collection<Literal> getPercepts(String agName) {
+        return super.getPercepts(agName);
+    }
+
     public boolean executeAction(String ag, Structure action) {
         boolean result = false;
         

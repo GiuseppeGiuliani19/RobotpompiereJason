@@ -19,6 +19,16 @@ sh ./gradlew run         # Linux e macOS
 
 Si aprono la griglia della casa e la console degli agenti. La prima volta serve Internet, per scaricare Gradle e Jason.
 
+Gli agenti si scrivono con `.send(..., tell, ...)`:
+
+| Messaggio | Da | A | Significato |
+|---|---|---|---|
+| `fire_found(X,Y)` | Bob | Alice | Ho trovato un fuoco |
+| `fire_confirmation(X,Y)` | Alice | Bob | Segnalazione ricevuta, vado a spegnerlo |
+| `destination_reached(person)` | Bob | Alice | Ho portato il kit alla persona |
+| `where_are_you` | Bob | Alice | Dove sei? |
+| `my_position(X,Y)` | Alice | Bob | Sono qui |
+
 | File in `bin/app1` | Contenuto |
 |---|---|
 | `src/agt/bob.asl`, `src/agt/alice.asl` | Comportamento dei due agenti |

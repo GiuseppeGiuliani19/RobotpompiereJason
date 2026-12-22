@@ -54,28 +54,6 @@
 +fire_confirmation(X,Y)[source(alice)] : true <-
     .print("Alice ha confermato che spegnerà il fuoco in (", X, ", ", Y, ")").
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-     
-
-     
-
-
-
-
-
-
-
+// Risposta di Alice alla domanda where_are_you
++my_position(X,Y)[source(alice)] : true <-
+    .print("Alice mi ha risposto: si trova in (", X, ", ", Y, ")").
